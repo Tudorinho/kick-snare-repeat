@@ -88,7 +88,9 @@ function setNotes(beat: Beat, part: PartId, lane: Lane, notes: Note[]): Beat | "
 }
 
 export function addNote(beat: Beat, part: PartId, lane: Lane, note: Note): Beat | "too-many-notes" {
-  return setNotes(beat, part, lane, [...beat.parts[part][lane], note]);
+  // The bass plays one note at a time, so a new one takes the place of another on the same step.
+  const others = beat.parts[part][lane].filter((other) => lane !== "bass" || other.step !== note.step);
+  return setNotes(beat, part, lane, [...others, note]);
 }
 
 export function resizeNote(beat: Beat, part: PartId, lane: Lane, index: number, length: number) {

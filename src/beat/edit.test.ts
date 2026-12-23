@@ -77,6 +77,7 @@ test("a new bass note may overlap the one before, which makes it slide", () => {
 
 test("two bass notes cannot start together", () => {
   expect(withNotes("bass", [note(0, 0), note(0, 7)]).parts.A.bass).toEqual([note(0, 7)]);
+  expect(withNotes("bass", [note(0, 7), note(0, 0)]).parts.A.bass).toEqual([note(0, 0)]);
 });
 
 test("changing between minor and major moves the notes of the key only", () => {
