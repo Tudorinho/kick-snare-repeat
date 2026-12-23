@@ -1,4 +1,4 @@
-import type { Beat } from "../beat/types";
+import type { Genre } from "./genre";
 import { sound, writePart, type Sheet } from "./write";
 
 const main: Sheet = {
@@ -20,45 +20,68 @@ const main: Sheet = {
   ],
 };
 
-export const trap: Beat = {
-  genre: "trap",
-  bpm: 140,
-  swing: 0,
-  root: 5,
-  mode: "minor",
-  order: ["A", "A", "B", "A", "C", "A", "B", "D"],
-  parts: {
-    A: writePart(main, "minor"),
-    B: writePart(
-      {
-        ...main,
-        kick: "1000 0010 0001 0010",
-        hat: "1110 1010 1030 1140",
-        bass: [
-          [0, 5, 5],
-          [6, 5, 4],
-          [11, 4, 3],
-          [14, 2, 2],
-        ],
-        keys: [
-          [0, 5, 3],
-          [3, 9, 3],
-          [6, 7, 2],
-          [8, 6, 4],
-          [12, 4, 4],
-        ],
-      },
-      "minor",
-    ),
-    C: writePart({ hat: "1000 1000 1000 1000", keys: main.keys! }, "minor"),
-    D: writePart({ ...main, kick: "1000 0000 0000 0000", snare: "0000 0000 1000 1234", bass: [[0, 0, 12]] }, "minor"),
+export const trap: Genre = {
+  id: "trap",
+  name: "Trap",
+  beat: {
+    genre: "trap",
+    bpm: 140,
+    swing: 0,
+    root: 5,
+    mode: "minor",
+    order: ["A", "A", "B", "A", "C", "A", "B", "D"],
+    parts: {
+      A: writePart(main, "minor"),
+      B: writePart(
+        {
+          ...main,
+          kick: "1000 0010 0001 0010",
+          hat: "1110 1010 1030 1140",
+          bass: [
+            [0, 5, 5],
+            [6, 5, 4],
+            [11, 4, 3],
+            [14, 2, 2],
+          ],
+          keys: [
+            [0, 5, 3],
+            [3, 9, 3],
+            [6, 7, 2],
+            [8, 6, 4],
+            [12, 4, 4],
+          ],
+        },
+        "minor",
+      ),
+      C: writePart({ hat: "1000 1000 1000 1000", keys: main.keys! }, "minor"),
+      D: writePart({ ...main, kick: "1000 0000 0000 0000", snare: "0000 0000 1000 1234", bass: [[0, 0, 12]] }, "minor"),
+    },
+    sounds: {
+      kick: sound(1),
+      snare: sound(1, { volume: 13 }),
+      hat: sound(0, { volume: 10, length: 5 }),
+      perc: sound(2, { volume: 10 }),
+      bass: sound(0, { volume: 13, length: 10, colour: 8 }),
+      keys: sound(2, { volume: 11, length: 6 }),
+    },
   },
-  sounds: {
-    kick: sound(1),
-    snare: sound(1, { volume: 13 }),
-    hat: sound(0, { volume: 10, length: 5 }),
-    perc: sound(2, { volume: 10 }),
-    bass: sound(0, { volume: 13, length: 10, colour: 8 }),
-    keys: sound(2, { volume: 11, length: 6 }),
-  },
+  tips: [
+    {
+      title: "The snare lands once",
+      text: "One snare in the middle of the bar makes 140 BPM feel half as fast.",
+      steps: { snare: [8] },
+    },
+    {
+      title: "Hats do the talking",
+      text: "Keep a steady pulse, then let one step hit three or four times.",
+      steps: { hat: [0, 2, 4, 6, 8, 10, 12, 14] },
+    },
+    {
+      title: "The 808 is the bass line",
+      text: "Hold the notes long and start them together with the kick.",
+      steps: { kick: [0, 6, 10], bass: [0, 6, 10] },
+    },
+  ],
+  sources: [],
+  plastic: { shell: "#f58220", shade: "#a8400a", board: "#d98427", text: "#3b1206" },
 };

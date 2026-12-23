@@ -1,9 +1,10 @@
 import { expect, test } from "vitest";
-import { trap } from "../genres/trap";
+import { trap as genre } from "../genres/trap";
 import { decode, encode } from "./bytes";
 import * as edit from "./edit";
 import type { Beat, Note } from "./types";
 
+const trap = genre.beat;
 const blank: Beat = edit.emptyBeat();
 const withNotes = (lane: "bass" | "keys", notes: Note[]): Beat =>
   notes.reduce((beat, note) => edit.addNote(beat, "A", lane, note) as Beat, blank);
