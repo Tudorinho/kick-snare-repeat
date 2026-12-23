@@ -66,6 +66,8 @@ test("a shared beat replaces the visitor's own only once it is changed", async (
   await expect(tempo(page)).toHaveValue("120");
   await expect(pad(page, "Snare", 5)).toHaveAttribute("aria-pressed", "true");
   await button(page, "Undo").click();
+  await expect(tempo(page)).toHaveValue("120"); // the shared beat, untouched
+  await button(page, "Undo").click();
   await expect(tempo(page)).toHaveValue("77");
 });
 
