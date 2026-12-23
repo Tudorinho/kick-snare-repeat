@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { createBrowserSystem } from "../audio/browser";
 import { createPlayer } from "../audio/player";
 import { start } from "../beat/history";
@@ -46,7 +46,8 @@ export function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [dispatch]);
 
-  useEffect(() => {
+  // Listens before the page is drawn, so that a quick press of Space is not lost on a slow computer.
+  useLayoutEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const isTaken = (event.target as HTMLElement).closest("button, input, dialog");
       if (event.code !== "Space" || event.repeat || isTaken) return;

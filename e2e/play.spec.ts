@@ -84,3 +84,15 @@ test("About gives the focus back when it closes", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(button(page, "About")).toBeFocused();
 });
+
+test("Space works from the moment Play is on the page", async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector(".play")) return;
+      observer.disconnect();
+      document.body.dispatchEvent(new KeyboardEvent("keydown", { code: "Space", key: " ", bubbles: true }));
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("./");
+  await expect(button(page, "Stop").or(page.locator(".pad[data-now]").first()).first()).toBeVisible();
+});
