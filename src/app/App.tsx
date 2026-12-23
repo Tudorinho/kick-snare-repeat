@@ -15,7 +15,7 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const isTaken = (event.target as HTMLElement).closest("button, input, [role=application], dialog");
+      const isTaken = (event.target as HTMLElement).closest("button, input, dialog");
       if (event.code !== "Space" || event.repeat || isTaken) return;
       event.preventDefault();
       toggle();

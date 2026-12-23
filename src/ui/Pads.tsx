@@ -1,8 +1,9 @@
 import { memo, useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { StudioControls } from "../app/useStudio";
 import { putHits } from "../beat/edit";
-import { DRUMS, STEPS, type Drum, type Hits } from "../beat/types";
+import { DRUMS, STEPS, type Drum, type Hits, type Instrument } from "../beat/types";
 import { NAMES } from "./names";
+import { SoundButton } from "./SoundPanel";
 
 interface PadProps {
   drum: Drum;
@@ -38,7 +39,11 @@ function padAt(target: EventTarget | null) {
 
 let strokes = 0;
 
-export function Pads({ studio, beat, part, tip, sound, dispatch, preview }: StudioControls) {
+interface Props extends StudioControls {
+  onOpenSound: (instrument: Instrument) => void;
+}
+
+export function Pads({ studio, beat, part, tip, sound, dispatch, preview, onOpenSound }: Props) {
   const [focus, setFocus] = useState<{ drum: Drum; step: number }>({ drum: "kick", step: 0 });
   /** What the mouse paints while its button is down. */
   const stroke = useRef<{ hits: Hits; group: string } | null>(null);
@@ -128,6 +133,7 @@ export function Pads({ studio, beat, part, tip, sound, dispatch, preview }: Stud
             >
               {NAMES[drum]}
             </button>
+            <SoundButton instrument={drum} onOpen={onOpenSound} />
           </div>
           {drums[drum].map((hits, step) => (
             <Pad
