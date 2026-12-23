@@ -159,7 +159,8 @@ impl Clock {
         }
         let part = match self.mode {
             Mode::Loop(part) => part,
-            Mode::Order | Mode::Once => beat.order()[self.slot] as usize,
+            // The order may have become shorter since this bar began.
+            Mode::Order | Mode::Once => beat.order()[self.slot.min(beat.order().len() - 1)] as usize,
         };
         self.position = Some(Position {
             step: step as u8,
@@ -379,6 +380,17 @@ mod tests {
             parts,
             [(0, 0), (1, 0), (2, 1), (3, 0), (4, 2), (5, 0), (6, 1), (7, 3), (0, 0)]
         );
+    }
+
+    #[test]
+    fn a_shorter_order_does_not_stop_the_slot_that_plays() {
+        let beat = read(&fixture("notes")).unwrap(); // A A B A C A B D
+        let mut clock = started(Mode::Order);
+        play(&mut clock, &beat, 48_000 * 10, 128);
+        assert!(clock.position().unwrap().slot > 3);
+        let shorter = read(&fixture("empty")).unwrap(); // A
+        play(&mut clock, &shorter, 48_000 * 5, 128);
+        assert_eq!(clock.position().unwrap().slot, 0);
     }
 
     #[test]
