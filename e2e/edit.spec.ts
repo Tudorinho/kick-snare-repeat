@@ -140,6 +140,7 @@ test("the genre list works with the keyboard", async ({ page }) => {
 
 test("everything fits in a window of 1440 by 800", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 });
+  await page.evaluate(() => document.fonts.ready);
   const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]);
   expect(size[0]).toBeLessThanOrEqual(1440);
   expect(size[1]).toBeLessThanOrEqual(800);
