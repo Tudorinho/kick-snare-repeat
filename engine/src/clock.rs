@@ -202,7 +202,7 @@ impl Clock {
             let count = hits[step];
             for hit in 0..count {
                 let time = start + left * hit as f64 / count as f64;
-                let accent = instrument == HAT && step % 4 == 0 && hit == 0;
+                let accent = instrument == HAT && step.is_multiple_of(4) && hit == 0;
                 self.queue.push(
                     time.round() as u64,
                     Event {
