@@ -25,3 +25,8 @@ export function loudness(page: Page): Promise<number> {
     return samples.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
   });
 }
+
+/** Watches on every frame, because what follows the music may last for only a moment. */
+export async function glimpse(page: Page, selector: string) {
+  await page.waitForFunction((wanted) => document.querySelector(wanted) !== null, selector, { timeout: 8_000 });
+}

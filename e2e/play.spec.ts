@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { listen, loudness } from "./sound";
+import { glimpse, listen, loudness } from "./sound";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -20,9 +20,9 @@ test("the beat plays on when the order gets shorter than the slot that is heard"
   await page.goto("./");
   await page.getByRole("slider", { name: "Tempo" }).fill("180");
   await button(page, "Play").click();
-  await expect(page.locator('[aria-label^="Slot 2,"]')).toHaveAttribute("aria-current", "step", { timeout: 6_000 });
+  await glimpse(page, '[aria-label^="Slot 2,"][aria-current]');
   await button(page, "Remove the last slot").click({ clickCount: 7 });
-  await expect(page.locator('[aria-label^="Slot 1,"]')).toHaveAttribute("aria-current", "step", { timeout: 4_000 });
+  await glimpse(page, '[aria-label^="Slot 1,"][aria-current]');
   await expect(button(page, "Stop")).toBeVisible();
 });
 

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { listen, loudness } from "./sound";
+import { glimpse, listen, loudness } from "./sound";
 
 const pad = (page: Page, drum: string, step: number) =>
   page.getByRole("button", { name: new RegExp(`^${drum}, step ${step}(,|$)`) });
@@ -85,7 +85,7 @@ test("playing in order follows the parts, and choosing a part repeats it", async
   await button(page, "Remove the last slot").click({ clickCount: 5 });
   await expect(page.getByRole("button", { name: /^Slot/ })).toHaveCount(3); // A A B
   await button(page, "Play").click();
-  await expect(button(page, "Part B")).toHaveAttribute("aria-pressed", "true", { timeout: 6_000 });
+  await glimpse(page, '[aria-label="Part B"][aria-pressed="true"]');
   await button(page, "Part C").click();
   await expect(button(page, "Play in order")).toHaveAttribute("aria-pressed", "false");
   await expect(button(page, "Part C")).toHaveAttribute("aria-pressed", "true");
