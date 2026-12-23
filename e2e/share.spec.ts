@@ -31,7 +31,7 @@ test("a beat and its undo are still there after a reload", async ({ page }) => {
   await button(page, "Undo").click();
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "false");
   await button(page, "Undo").click();
-  await expect(tempo(page)).toHaveValue("140");
+  await expect(tempo(page)).toHaveValue("100");
 });
 
 test("a copied link opens the same beat somewhere else", async ({ page, browser }) => {
@@ -76,7 +76,7 @@ test("a shared beat replaces the visitor's own only once it is changed", async (
 test("a link that is cut short leaves the beat alone and says so", async ({ page }) => {
   await page.goto(`./#${link.slice(0, -6)}`);
   await expect(page.getByRole("status")).toContainText("This link is incomplete");
-  await expect(tempo(page)).toHaveValue("140");
+  await expect(tempo(page)).toHaveValue("100");
 });
 
 test("a link from a newer version asks for a reload", async ({ page }) => {

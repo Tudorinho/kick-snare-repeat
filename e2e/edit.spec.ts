@@ -15,6 +15,11 @@ async function choose(page: Page, genre: string) {
   await page.getByRole("option", { name: new RegExp(`^${genre}( |$)`) }).click();
 }
 
+test("a first visit starts with 2000s pop", async ({ page }) => {
+  await expect(page.getByRole("combobox", { name: "Start from" })).toHaveText("2000s pop");
+  await expect(page.getByRole("slider", { name: "Tempo" })).toHaveValue("100");
+});
+
 test("a visitor hears a beat after two clicks", async ({ page }) => {
   await choose(page, "Trap");
   await button(page, "Play").click();
@@ -121,7 +126,7 @@ test("a new genre replaces the beat and one Undo brings it back", async ({ page 
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("status").getByRole("button", { name: "Undo" }).click();
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("combobox", { name: "Start from" })).toContainText("Trap");
+  await expect(page.getByRole("combobox", { name: "Start from" })).toContainText("2000s pop");
 });
 
 test("the genre list works with the keyboard", async ({ page }) => {

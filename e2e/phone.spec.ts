@@ -17,7 +17,7 @@ async function chooseBlank(page: Page) {
 test("the sections follow the order they are needed in", async ({ page }) => {
   const top = async (name: string) => (await page.getByRole("region", { name, exact: true }).boundingBox())!.y;
   const tops = [];
-  for (const name of ["Genre", "Drums", "Bass and keys", "Parts", "Controls", "How Trap works"])
+  for (const name of ["Genre", "Drums", "Bass and keys", "Parts", "Controls", "How 2000s pop works"])
     tops.push(await top(name));
   expect(tops).toEqual(tops.toSorted((a, b) => a - b));
 });

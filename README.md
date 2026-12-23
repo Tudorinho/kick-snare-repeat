@@ -4,7 +4,7 @@ A beat maker that runs in the browser. Pick one of ten genres, listen to its bea
 
 **[Open it](https://tudorinho.github.io/kick-snare-repeat/)**
 
-![The machine, playing a trap beat](docs/machine.png)
+![The machine, playing a 2000s pop beat](docs/machine.png)
 
 - **Ten genres**, each with a beat in four parts and three tips. "Show me" plays only what the tip is about.
 - **Drums, bass and keys**, 16 steps to a bar, with up to four hits in one step.

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { createBrowserSystem } from "../audio/browser";
 import { createPlayer } from "../audio/player";
 import { start } from "../beat/history";
-import { genreOf } from "../genres";
+import { firstGenre } from "../genres";
 import { Machine } from "../ui/Machine";
 import { clearAddress, readAddress, REFUSED } from "./address";
 import { loadHistory, saveHistory } from "./storage";
@@ -12,12 +12,12 @@ import { useStudio } from "./useStudio";
 const player = createPlayer(createBrowserSystem());
 void player.prepare();
 
-/** The beat of the last visit, or Trap on a first one, or the beat in the link. */
+/** The beat of the last visit, or the first genre, or the beat in the link. */
 function openPage(): Studio {
   const saved = loadHistory();
   const shared = readAddress();
-  const own = open(saved ?? start(genreOf("trap").beat));
-  // Without a word, a returning visitor wonders why the page does not start with the first genre.
+  const own = open(saved ?? start(firstGenre.beat));
+  // Without a word, a returning visitor wonders why the page does not start the way it did.
   if (!shared) return saved?.past.length ? reduce(own, { type: "say", text: "This is your beat from last time" }) : own;
   if (!shared.ok) return reduce(own, { type: "say", text: REFUSED[shared.reason] });
   // Somebody new has no beat of their own to go back to.

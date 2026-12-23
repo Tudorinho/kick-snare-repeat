@@ -52,7 +52,7 @@ test("only the instruments of the tip are heard", async ({ page }) => {
 
 test("a beat that was playing carries on after the example", async ({ page }) => {
   await button(page, "Play").click();
-  await button(page, /^Show me: The snare/).click();
+  await button(page, "Show me: Leave space").click();
   await button(page, "Back to my beat").click();
   await expect(button(page, "Stop")).toBeVisible();
   await expect(page.locator(".pad[data-now]").first()).toBeVisible();
@@ -67,7 +67,7 @@ test("a tip about notes brings its lane into view", async ({ page }) => {
 });
 
 test("choosing a genre ends the example", async ({ page }) => {
-  await button(page, /^Show me: The snare/).click();
+  await button(page, "Show me: Leave space").click();
   await choose(page, "Lo-fi");
   await expect(page.getByText("Showing the example")).toBeHidden();
   await expect(button(page, "Play")).toBeVisible();

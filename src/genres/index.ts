@@ -28,5 +28,8 @@ const all: Record<GenreId, Genre> = {
 
 export const genreOf = (id: GenreId): Genre => all[id];
 
+/** What a first visit starts with. */
+export const firstGenre: Genre = pop;
+
 /** The genres in the order they are listed. */
 export const genres: Genre[] = GENRES.map(genreOf);
