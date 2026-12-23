@@ -37,7 +37,7 @@ export function Fader({ label, value, min, max, show, onChange }: Props) {
         onFocus={begin}
         onChange={(event) => onChange(Number(event.target.value), group())}
       />
-      <output htmlFor={id}>{show}</output>
+      <span aria-hidden="true">{show}</span>
     </div>
   );
 }
