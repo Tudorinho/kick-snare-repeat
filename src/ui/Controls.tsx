@@ -16,7 +16,7 @@ export function PlayButton({ isOn, toggle }: StudioControls) {
   );
 }
 
-export function Controls({ studio, beat, dispatch }: StudioControls) {
+export function Controls({ studio, beat, dispatch, onOpenAbout }: StudioControls & { onOpenAbout: () => void }) {
   return (
     <section className="controls" aria-label="Controls">
       <Fader
@@ -58,6 +58,9 @@ export function Controls({ studio, beat, dispatch }: StudioControls) {
         </button>
         <button type="button" className="cap" onClick={() => dispatch({ type: "redo" })}>
           Redo
+        </button>
+        <button type="button" className="cap" onClick={onOpenAbout}>
+          About
         </button>
       </div>
     </section>

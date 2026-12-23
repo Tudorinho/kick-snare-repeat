@@ -532,8 +532,8 @@
     opacity: 0.35;
   }
 
-  /* The sound of one instrument */
-  .sound-panel {
+  /* Panels: the sound of one instrument, and About */
+  .panel {
     width: min(400px, calc(100vw - 24px));
     margin: auto;
     padding: 0;
@@ -548,29 +548,51 @@
       0 22px 50px #000a,
       inset 0 0 0 3px #ffffff50;
   }
-  .sound-panel::backdrop {
+  .panel::backdrop {
     background: #1f142080;
   }
-  .sound-panel-inside {
+  .panel-inside {
     display: grid;
     gap: 22px;
     padding: 22px 24px 26px;
   }
-  .sound-panel-head {
+  .panel-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 24px;
     font-weight: 700;
   }
-  .sound-panel-head .cap {
+  .panel-head .cap {
     font-size: 16px;
   }
-  .sound-panel-volume {
+  .volume {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 14px;
+  }
+  .about {
+    width: min(640px, calc(100vw - 24px));
+    max-height: min(720px, calc(100dvh - 24px));
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .about .panel-inside {
+    gap: 14px;
+  }
+  .about a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .about h3 {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .about h4 {
+    font-weight: 700;
   }
   .cap-radio:has(:checked) {
     translate: 0 3px;
