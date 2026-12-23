@@ -24,7 +24,9 @@ test("a beat and its undo are still there after a reload", async ({ page }) => {
   await page.goto("./");
   await tempo(page).fill("101");
   await pad(page, "Kick", 2).click();
+  await expect(page.getByText("your beat from last time")).toBeHidden();
   await page.reload();
+  await expect(page.getByRole("status")).toContainText("This is your beat from last time");
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "true");
   await button(page, "Undo").click();
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "false");

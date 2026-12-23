@@ -17,7 +17,8 @@ function openPage(): Studio {
   const saved = loadHistory();
   const shared = readAddress();
   const own = open(saved ?? start(genreOf("trap").beat));
-  if (!shared) return own;
+  // Without a word, a returning visitor wonders why the page does not start with the first genre.
+  if (!shared) return saved?.past.length ? reduce(own, { type: "say", text: "This is your beat from last time" }) : own;
   if (!shared.ok) return reduce(own, { type: "say", text: REFUSED[shared.reason] });
   // Somebody new has no beat of their own to go back to.
   return saved ? reduce(own, { type: "shared", beat: shared.beat }) : open(start(shared.beat));
