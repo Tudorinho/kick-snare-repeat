@@ -5,7 +5,8 @@ const base = process.env["BASE_PATH"] ?? "";
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  timeout: 15_000,
+  // The computers that run the checks on GitHub are much slower.
+  timeout: process.env["CI"] ? 45_000 : 15_000,
   forbidOnly: Boolean(process.env["CI"]),
   use: { baseURL: `http://localhost:4458${base}/`, trace: "retain-on-failure" },
   webServer: {
