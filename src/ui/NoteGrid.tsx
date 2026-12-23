@@ -28,6 +28,8 @@ export function NoteGrid(props: StudioControls & { onOpenSound: (instrument: Ins
   /** The note a finger has chosen. */
   const [selected, setSelected] = useState<{ step: number; pitch: number } | null>(null);
   const frame = useRef<HTMLDivElement>(null);
+  /** Safari does not say what made a click, so the press before it is remembered. */
+  const isTouch = useRef(false);
   const drag = useRef<{ step: number; pitch: number; group: string; last: number } | null>(null);
 
   // An example may be about the lane that is not in view.
@@ -90,7 +92,8 @@ export function NoteGrid(props: StudioControls & { onOpenSound: (instrument: Ins
   const grid = useRef<HTMLDivElement>(null);
 
   const onPointerDown = (event: PointerEvent) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
+    isTouch.current = event.pointerType === "touch";
+    if (isTouch.current || event.button !== 0) return;
     const { step, row, pitch, note, isEdge } = find(event);
     setCursor({ step, row });
     setSelected(null);
@@ -112,7 +115,7 @@ export function NoteGrid(props: StudioControls & { onOpenSound: (instrument: Ins
 
   /** A tap adds a note or chooses one. Buttons above the grid then change it. */
   const onClick = (event: React.MouseEvent) => {
-    if ((event.nativeEvent as globalThis.PointerEvent).pointerType !== "touch") return;
+    if (!isTouch.current) return;
     const { step, pitch, note } = find(event);
     if (note) setSelected({ step: note.step, pitch: note.pitch });
     else if (add(step, pitch)) setSelected({ step, pitch });
