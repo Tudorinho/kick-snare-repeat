@@ -1,5 +1,5 @@
 @layer components {
-  .table {
+  .desk {
     --rubber: #4a2436;
     --rubber-edge: #27101b;
     --cap: #ffe9d2;
@@ -28,7 +28,7 @@
     gap: var(--gap);
     align-content: space-between;
     width: 100%;
-    max-width: 1560px;
+    max-width: 2560px;
     margin-inline: auto;
     padding: clamp(14px, 2.4vh, 28px) clamp(12px, 2vw, 30px);
     border-radius: 34px 34px 80px 34px;
@@ -688,7 +688,7 @@
     cursor: pointer;
   }
 
-  .table :focus-visible {
+  .desk :focus-visible {
     outline: 3px solid #14233f;
     outline-offset: 3px;
     box-shadow: 0 0 0 3px #fff;
@@ -701,7 +701,8 @@
         "guide controls" auto
         "parts parts" auto
         "pads pads" auto
-        "notes notes" auto / minmax(0, 1fr) minmax(0, 392px);
+        "notes notes" 1fr / minmax(0, 1fr) minmax(0, 392px);
+      align-content: normal;
       column-gap: 30px;
     }
     .machine > .head {
@@ -769,11 +770,18 @@
     .name {
       grid-column: auto;
     }
+    /* The notes take whatever height is left. */
+    .notes {
+      grid-template-rows: auto 1fr;
+    }
     .notes-half {
       display: none;
     }
     .roll-frame {
-      height: clamp(150px, 20vh, 300px);
+      height: auto;
+      min-height: 150px;
+      /* Without this, all notes would stretch the machine instead of scrolling. */
+      contain: size;
     }
     .roll,
     .roll[data-half="1"] {
@@ -787,7 +795,7 @@
       min-height: calc(var(--rows) * 15px);
     }
     .pad {
-      height: clamp(34px, 5vh, 56px);
+      height: clamp(34px, 8vh - 24px, 90px);
     }
     /* A wider gap before each beat makes the bar easier to count. */
     .pad:nth-of-type(4n + 1):not(:nth-of-type(1)) {

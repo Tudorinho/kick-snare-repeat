@@ -19,7 +19,7 @@ export function Machine(controls: StudioControls) {
   const plastic = { "--shell": shell, "--shade": shade, "--board": board, "--text": text } as CSSProperties;
 
   return (
-    <div className="table" style={plastic}>
+    <div className="desk" style={plastic}>
       <main className="machine">
         <Board />
         <div className="bezel" aria-hidden="true" />

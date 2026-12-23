@@ -145,3 +145,20 @@ test("everything fits in a window of 1440 by 800", async ({ page }) => {
   expect(size[0]).toBeLessThanOrEqual(1440);
   expect(size[1]).toBeLessThanOrEqual(800);
 });
+
+test("the machine fills a wide window", async ({ page }) => {
+  for (const [width, height] of [
+    [1992, 998],
+    [2560, 1300],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const machine = (await page.locator(".machine").boundingBox())!;
+    expect(machine.width).toBeGreaterThan(width * 0.95);
+    expect(machine.height).toBeGreaterThan(height * 0.9);
+    // The two halves of the screen stay together.
+    const genre = (await page.getByRole("region", { name: "Genre" }).boundingBox())!;
+    const guide = (await page.locator(".lcd-guide").boundingBox())!;
+    expect(guide.y - (genre.y + genre.height)).toBeLessThan(4);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(height);
+  }
+});
