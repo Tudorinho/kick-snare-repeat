@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { genres } from "../src/genres";
-import { listen, loudness } from "./sound";
+import { hear, listen } from "./sound";
 
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true });
 const problems = async (page: Page) =>
@@ -85,7 +85,7 @@ test("when the engine does not arrive, the sound can be started again with the s
   await button(page, "Kick, step 2").click();
   await page.unroute("**/engine*.wasm");
   await button(page, "Start sound again").click();
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.2);
+  await hear(page, 0.2);
   await expect(button(page, "Kick, step 2")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("The sound stopped")).toBeHidden();
 });

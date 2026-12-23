@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { glimpse, listen, loudness } from "./sound";
+import { glimpse, hear, listen, loudness } from "./sound";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -10,7 +10,7 @@ test("Play makes sound and Stop ends it", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(page.locator(".pad[data-now]").first()).toBeVisible();
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.2);
+  await hear(page, 0.2);
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await expect.poll(() => loudness(page), { timeout: 8_000 }).toBeLessThan(0.01);
   expect(problems).toEqual([]);

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { listen, loudness } from "./sound";
+import { hear, listen } from "./sound";
 
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true });
 const pad = (page: Page, drum: string, step: number) =>
@@ -31,7 +31,7 @@ test("Show me plays the example of the genre, and the beat comes back unchanged"
   await expect(pad(page, "Kick", 2)).toHaveAttribute("aria-pressed", "false");
   await expect(pad(page, "Kick", 5)).toHaveAttribute("data-lit", "true");
   await expect(pad(page, "Hi-hat", 3)).not.toHaveAttribute("data-lit");
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.2);
+  await hear(page, 0.2);
 
   await pad(page, "Kick", 3).click();
   await expect(page.getByRole("status")).toContainText("Go back to your beat to change it");
@@ -47,7 +47,7 @@ test("only the instruments of the tip are heard", async ({ page }) => {
   await choose(page, "Reggaeton");
   await button(page, "Show me: Double the first snare").click();
   await expect(pad(page, "Snare", 4)).toHaveAttribute("data-lit", "true");
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.1);
+  await hear(page, 0.1);
 });
 
 test("a beat that was playing carries on after the example", async ({ page }) => {

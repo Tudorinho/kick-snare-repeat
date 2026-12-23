@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { listen, loudness } from "./sound";
+import { hear, listen } from "./sound";
 
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: true });
 const grid = (page: Page) => page.getByRole("application", { name: /notes/i });
@@ -31,7 +31,7 @@ test("a click adds a note of two steps, heard at once, and a click removes it", 
   await press(page, 4, 7);
   await expect(notes(page)).toHaveCount(1);
   await expect(notes(page)).toHaveAttribute("data-length", "2");
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.1);
+  await hear(page, 0.1);
   await press(page, 5, 7);
   await expect(notes(page)).toHaveCount(0);
 });
@@ -114,7 +114,7 @@ test("a sound can be chosen, turned and muted", async ({ page }) => {
   await button(page, "Change the sound of the Snare").click();
   const panel = page.getByRole("dialog", { name: "Snare" });
   await panel.getByText("Clap").click();
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.05);
+  await hear(page, 0.05);
   await panel.getByRole("slider", { name: "Length" }).fill("12");
   await panel.getByRole("button", { name: "Mute" }).click();
   await page.keyboard.press("Escape");

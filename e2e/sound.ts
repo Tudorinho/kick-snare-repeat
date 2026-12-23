@@ -26,6 +26,21 @@ export function loudness(page: Page): Promise<number> {
   });
 }
 
+/** Waits until the page is louder than this. It listens all the time, so that a short sound is not missed. */
+export async function hear(page: Page, level: number) {
+  await page.waitForFunction(
+    (wanted) => {
+      const { heard } = window as unknown as { heard?: AnalyserNode };
+      if (!heard) return false;
+      const samples = new Float32Array(heard.fftSize);
+      heard.getFloatTimeDomainData(samples);
+      return samples.some((sample) => Math.abs(sample) > wanted);
+    },
+    level,
+    { polling: 150, timeout: 8_000 },
+  );
+}
+
 /** Watches on every frame, because what follows the music may last for only a moment. */
 export async function glimpse(page: Page, selector: string) {
   await page.waitForFunction((wanted) => document.querySelector(wanted) !== null, selector, { timeout: 8_000 });

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { glimpse, listen, loudness } from "./sound";
+import { glimpse, hear, listen, loudness } from "./sound";
 
 const pad = (page: Page, drum: string, step: number) =>
   page.getByRole("button", { name: new RegExp(`^${drum}, step ${step}(,|$)`) });
@@ -18,7 +18,7 @@ async function choose(page: Page, genre: string) {
 test("a visitor hears a beat after two clicks", async ({ page }) => {
   await choose(page, "Trap");
   await button(page, "Play").click();
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.2);
+  await hear(page, 0.2);
 });
 
 test("pads take the chosen number of hits, and the same number clears them", async ({ page }) => {
@@ -37,13 +37,13 @@ test("a change is heard: a kick on a blank beat", async ({ page }) => {
   await page.waitForTimeout(300);
   expect(await loudness(page)).toBeLessThan(0.01);
   await pad(page, "Kick", 1).click();
-  await expect.poll(() => loudness(page), { timeout: 8_000 }).toBeGreaterThan(0.2);
+  await hear(page, 0.2);
 });
 
 test("placing a hit while nothing plays lets it be heard once", async ({ page }) => {
   await choose(page, "Blank");
   await pad(page, "Snare", 1).click();
-  await expect.poll(() => loudness(page)).toBeGreaterThan(0.1);
+  await hear(page, 0.1);
 });
 
 test("dragging paints pads, and one Undo removes them", async ({ page }) => {
