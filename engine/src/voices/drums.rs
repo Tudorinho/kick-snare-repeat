@@ -212,7 +212,7 @@ impl Snare {
         match self.model {
             1 => {
                 let bands = self.filter.next(hiss * self.hands.next(self.rate));
-                bands.band * 1.6 + bands.high * self.colour * 0.5
+                bands.band * 2.3 + bands.high * self.colour * 0.6
             }
             2 => {
                 let low = self.waves[0].sine(self.pitch, self.rate);
