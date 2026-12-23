@@ -67,6 +67,12 @@ jobs:
           path: src/audio
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # The runner has no sound card, and without one Firefox never starts the sound.
+      - name: Add a silent sound card
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start
+          pactl load-module module-null-sink
       - run: npm run build
       - run: npm run e2e -- --project=${{ matrix.browser }}
       - uses: actions/upload-artifact@v7
