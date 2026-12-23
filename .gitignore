@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+test-results/
+playwright-report/
+src/audio/engine.wasm
+.DS_Store
+*.log
+.env*
