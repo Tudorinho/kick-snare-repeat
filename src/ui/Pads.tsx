@@ -43,7 +43,7 @@ interface Props extends StudioControls {
   onOpenSound: (instrument: Instrument) => void;
 }
 
-export function Pads({ studio, beat, part, tip, sound, dispatch, preview, onOpenSound }: Props) {
+export function Pads({ studio, beat, part, tip, sound, dispatch, preview, stayOn, onOpenSound }: Props) {
   const [focus, setFocus] = useState<{ drum: Drum; step: number }>({ drum: "kick", step: 0 });
   /** What the mouse paints while its button is down. */
   const stroke = useRef<{ hits: Hits; group: string } | null>(null);
@@ -57,17 +57,18 @@ export function Pads({ studio, beat, part, tip, sound, dispatch, preview, onOpen
       const change = {
         type: "change",
         edit: (now: typeof beat) => putHits(now, part, drum, step, hits),
-        stayOn: part,
+        stayOn,
       } as const;
       dispatch(group === undefined ? change : { ...change, group });
       if (hits > 0 && !tip) preview(drum);
     },
-    [dispatch, part, preview, tip],
+    [dispatch, part, preview, stayOn, tip],
   );
   const flipped = (drum: Drum, step: number): Hits => (drums[drum][step] === brush ? 0 : brush);
 
   const onPointerDown = (event: PointerEvent) => {
     const pad = padAt(event.target);
+    isHandled.current = false;
     // A finger may be about to scroll, so touch waits for the click.
     if (!pad || event.pointerType !== "mouse" || event.button !== 0) return;
     isHandled.current = true;
@@ -88,6 +89,7 @@ export function Pads({ studio, beat, part, tip, sound, dispatch, preview, onOpen
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
+    isHandled.current = false;
     const pad = padAt(event.target);
     if (!pad) return;
     const row = DRUMS.indexOf(pad.drum);
@@ -114,6 +116,8 @@ export function Pads({ studio, beat, part, tip, sound, dispatch, preview, onOpen
       aria-label="Drums"
       data-teaching={tip !== undefined || undefined}
       onPointerDown={onPointerDown}
+      // A pad pressed with the mouse does not take the focus, so that Space still plays and stops.
+      onMouseDown={(event) => padAt(event.target) && event.preventDefault()}
       onPointerOver={onPointerOver}
       onClick={onClick}
       onKeyDown={onKeyDown}
