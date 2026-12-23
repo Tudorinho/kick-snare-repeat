@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { createBrowserSystem } from "../audio/browser";
 import { createPlayer, type PlayerState } from "../audio/player";
 import { encode } from "../beat/bytes";
-import { trap } from "../genres/trap";
+import { genreOf } from "../genres";
 
 const player = createPlayer(createBrowserSystem());
-player.load(encode(trap));
+player.load(encode(genreOf("trap").beat));
 void player.prepare();
 
 export function App() {
