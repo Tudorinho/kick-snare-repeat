@@ -1,6 +1,6 @@
 //! The bass plays one note at a time.
 
-use super::tools::{Decay, Fade, Filter, Phase, knob};
+use super::tools::{Decay, Fade, Filter, LET_GO_SECONDS, Phase, knob};
 use crate::beat::Sound;
 
 const DEEP_808: u8 = 0;
@@ -81,6 +81,14 @@ impl Bass {
             _ => (0.25, 1.4),
         };
         self.body.start(knob(sound.length, ring.0, ring.1), self.rate);
+    }
+
+    /// Ends the note that is still held.
+    pub fn let_go(&mut self) {
+        if self.held > 0 {
+            self.held = 0;
+            self.release.start(LET_GO_SECONDS, self.rate);
+        }
     }
 
     pub fn is_active(&self) -> bool {

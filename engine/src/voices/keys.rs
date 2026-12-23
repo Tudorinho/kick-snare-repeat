@@ -1,6 +1,6 @@
 //! The keys play up to four notes at a time.
 
-use super::tools::{Decay, Fade, Filter, Phase, knob};
+use super::tools::{Decay, Fade, Filter, LET_GO_SECONDS, Phase, knob};
 use crate::beat::Sound;
 
 const PIANO: u8 = 0;
@@ -106,7 +106,7 @@ impl Keys {
         }
     }
 
-    /// Uses the voice that already has this note, or a free one, or the oldest.
+    /// Uses the voice that already has this note, or a free one, or one that is fading out, or the oldest.
     pub fn strike(&mut self, sound: &Sound, pitch: u8, frequency: f32, held: u32) {
         self.strikes = self.strikes.wrapping_add(1);
         let voice = self
@@ -115,12 +115,21 @@ impl Keys {
             .min_by_key(|voice| match (voice.is_active(), voice.pitch == pitch) {
                 (true, true) => (0, 0),
                 (false, _) => (1, 0),
-                (true, false) => (2, voice.number),
+                (true, false) if voice.held == 0 => (2, voice.number),
+                (true, false) => (3, voice.number),
             })
             .expect("there are always four voices");
         voice.pitch = pitch;
         voice.number = self.strikes;
         voice.strike(sound, frequency, held, self.rate);
+    }
+
+    /// Ends the notes that are still held.
+    pub fn let_go(&mut self) {
+        for voice in self.voices.iter_mut().filter(|voice| voice.held > 0) {
+            voice.held = 0;
+            voice.release.start(LET_GO_SECONDS, self.rate);
+        }
     }
 
     pub fn is_active(&self) -> bool {

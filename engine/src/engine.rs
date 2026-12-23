@@ -72,9 +72,11 @@ impl Engine {
         }
     }
 
-    /// Nothing new starts, and what sounds is left to end.
+    /// Nothing new starts, held notes are let go, and drums ring out.
     pub fn stop(&mut self) {
         self.clock.stop();
+        self.bass.let_go();
+        self.keys.let_go();
     }
 
     pub fn solo(&mut self, instruments: u32) {
@@ -369,6 +371,46 @@ mod tests {
             render(&mut engine, 500);
         }
         assert_eq!(engine.keys.held(), [3, 7, 10, 12]);
+    }
+
+    #[test]
+    fn a_held_key_is_not_cut_off_by_others_that_are_fading_out() {
+        let mut beat = quiet_beat();
+        beat.sounds[KEYS] = normal(3);
+        let mut engine = engine_with(&beat);
+        engine.strike(Event {
+            instrument: KEYS,
+            pitch: 0,
+            length: 96_000,
+            ..Event::default()
+        });
+        for pitch in [3, 7, 10, 12, 14, 15] {
+            engine.strike(Event {
+                instrument: KEYS,
+                pitch,
+                length: 1_000,
+                ..Event::default()
+            });
+            render(&mut engine, 6_000);
+        }
+        assert!(engine.keys.held().contains(&0));
+    }
+
+    #[test]
+    fn stop_lets_go_of_long_notes() {
+        let mut engine = engine_with(&read(&fixture("notes")).unwrap());
+        engine.play(Mode::Loop(1)); // a bass note of a whole bar
+        render(&mut engine, SECOND / 2);
+        engine.strike(Event {
+            instrument: KEYS,
+            pitch: 7,
+            length: 96_000,
+            ..Event::default()
+        });
+        render(&mut engine, 5_000);
+        engine.stop();
+        render(&mut engine, SECOND / 2);
+        assert!(engine.is_silent());
     }
 
     #[test]

@@ -2,6 +2,9 @@
 
 use std::f32::consts::{PI, TAU};
 
+/// How long a held note takes to end after Stop.
+pub const LET_GO_SECONDS: f32 = 0.3;
+
 /// Turns a knob, 0 to 15, into a value between two ends.
 pub fn knob(value: u8, low: f32, high: f32) -> f32 {
     low + (high - low) * value as f32 / 15.0
