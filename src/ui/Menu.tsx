@@ -72,7 +72,12 @@ export function Menu({ label, value, options, className = "", onChoose }: Props)
         aria-controls={`${id}-list`}
         aria-activedescendant={isOpen ? `${id}-${active}` : undefined}
         className="menu-button"
-        onClick={() => (isOpen ? setOpen(false) : show())}
+        onClick={(event) => {
+          // Safari does not focus a pressed button, and without the focus the list would never close.
+          event.currentTarget.focus();
+          if (isOpen) setOpen(false);
+          else show();
+        }}
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
       >

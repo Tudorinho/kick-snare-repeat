@@ -62,7 +62,14 @@ export function Controls({ onOpenAbout, ...controls }: StudioControls & { onOpen
           Redo
         </button>
         <Share {...controls} />
-        <button type="button" className="cap" onClick={onOpenAbout}>
+        <button
+          type="button"
+          className="cap"
+          onClick={(event) => {
+            event.currentTarget.focus(); // for Safari, so that the focus can come back here
+            onOpenAbout();
+          }}
+        >
           About
         </button>
       </div>

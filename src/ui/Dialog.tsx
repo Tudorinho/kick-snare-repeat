@@ -11,6 +11,8 @@ interface Props {
 /** Escape, the close button and a press outside all close it. */
 export function Dialog({ title, className = "", onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  /** Whether the press began outside. A slider dragged out of the panel ends there too. */
+  const isOutside = useRef(false);
   const id = useId();
   useEffect(() => {
     dialog.current?.showModal();
@@ -24,7 +26,8 @@ export function Dialog({ title, className = "", onClose, children }: Props) {
       className={`panel ${className}`}
       aria-labelledby={id}
       onClose={onClose}
-      onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
+      onPointerDown={(event) => (isOutside.current = event.target === event.currentTarget)}
+      onClick={(event) => isOutside.current && event.target === event.currentTarget && dialog.current?.close()}
     >
       <div className="panel-inside">
         <div className="panel-head">
