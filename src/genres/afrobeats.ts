@@ -97,6 +97,11 @@ export const afrobeats: Genre = {
       publisher: "Output",
       url: "https://output.com/blog/best-vst-plugins-for-afrobeats",
     },
+    {
+      title: "Clave (rhythm)",
+      publisher: "Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Clave_(rhythm)",
+    },
   ],
   plastic: { shell: "#6fd08c", shade: "#1f7a42", board: "#5fbd7b", text: "#062a16" },
 };

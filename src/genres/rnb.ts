@@ -105,6 +105,11 @@ export const rnb: Genre = {
       publisher: "Attack Magazine",
       url: "https://www.attackmagazine.com/technique/beat-dissected/dark-rb/",
     },
+    {
+      title: "Drake Type Beat Guide: Drums, Chords and FX for Drake Beats",
+      publisher: "Output",
+      url: "https://output.com/blog/drake-type-beat",
+    },
   ],
   plastic: { shell: "#e292ae", shade: "#8c2f55", board: "#cf7f9c", text: "#380820" },
 };
