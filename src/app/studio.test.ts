@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { emptyBeat, setHits, setTempo } from "../beat/edit";
+import { emptyBeat, putHits, setTempo } from "../beat/edit";
 import { start } from "../beat/history";
 import type { Beat } from "../beat/types";
 import { blank } from "../genres/blank";
@@ -33,7 +33,7 @@ test("choosing a part repeats it", () => {
 });
 
 test("changing a pad while the song plays repeats that part, so it stays in view", () => {
-  const edit = (beat: Beat) => setHits(beat, "B", "kick", 1, 1);
+  const edit = (beat: Beat) => putHits(beat, "B", "kick", 1, 1);
   const studio = run(fresh(), { type: "change", edit, stayOn: "B" });
   expect(studio).toMatchObject({ part: "B", mode: "loop" });
   expect(studio.message?.text).toBe("Repeating part B while you change it");

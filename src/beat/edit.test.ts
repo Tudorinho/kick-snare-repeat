@@ -12,7 +12,7 @@ const note = (step: number, pitch: number, length = 2): Note => ({ step, pitch, 
 
 test("no change touches the beat it was given", () => {
   const before = structuredClone(trap);
-  edit.setHits(trap, "A", "kick", 1, 4);
+  edit.putHits(trap, "A", "kick", 1, 4);
   edit.addNote(trap, "A", "keys", note(1, 1));
   edit.resizeNote(trap, "A", "bass", 0, 1);
   edit.removeNote(trap, "A", "bass", 0);
@@ -24,12 +24,11 @@ test("no change touches the beat it was given", () => {
   expect(trap).toEqual(before);
 });
 
-test("hits are placed, and placing the same number again clears them", () => {
-  const once = edit.setHits(blank, "B", "hat", 6, 3);
-  expect(once.parts.B.hat[6]).toBe(3);
-  expect(once.parts.A.hat[6]).toBe(0);
-  expect(edit.setHits(once, "B", "hat", 6, 2).parts.B.hat[6]).toBe(2);
-  expect(edit.setHits(once, "B", "hat", 6, 3).parts.B.hat[6]).toBe(0);
+test("hits are placed in one part only, and can be cleared", () => {
+  const placed = edit.putHits(blank, "B", "hat", 6, 3);
+  expect(placed.parts.B.hat[6]).toBe(3);
+  expect(placed.parts.A.hat[6]).toBe(0);
+  expect(edit.putHits(placed, "B", "hat", 6, 0)).toEqual(blank);
 });
 
 test("tempo, swing, volume and order stay within their limits", () => {

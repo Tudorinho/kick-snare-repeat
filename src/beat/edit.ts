@@ -57,10 +57,8 @@ function changePart(beat: Beat, id: PartId, change: Partial<Part>): Beat {
   return { ...beat, parts: { ...beat.parts, [id]: { ...beat.parts[id], ...change } } };
 }
 
-/** Placing the number of hits that is already there clears the step. */
-export function setHits(beat: Beat, part: PartId, drum: Drum, step: number, hits: Hits): Beat {
-  const now = beat.parts[part][drum];
-  return changePart(beat, part, { [drum]: now.with(step, now[step] === hits ? 0 : hits) });
+export function putHits(beat: Beat, part: PartId, drum: Drum, step: number, hits: Hits): Beat {
+  return changePart(beat, part, { [drum]: beat.parts[part][drum].with(step, hits) });
 }
 
 /** Sorts the notes, keeps them inside the bar, and makes sure that no two of one pitch overlap. */
