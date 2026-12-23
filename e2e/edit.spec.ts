@@ -70,6 +70,7 @@ test("pads can be reached and changed with the keyboard", async ({ page }) => {
 });
 
 test("Space plays and stops, except on a control that uses it", async ({ page }) => {
+  await expect(button(page, "Play")).toBeEnabled(); // a slow computer may not be listening yet
   await page.keyboard.press("Space");
   await expect(button(page, "Stop")).toBeVisible();
   await page.keyboard.press("Space");
