@@ -20,7 +20,7 @@ const startsAt = (step: number, pitch: number) => (note: Note) => note.step === 
 const steps = (count: number) => `${count} ${count === 1 ? "step" : "steps"}`;
 
 export function NoteGrid(props: StudioControls & { onOpenSound: (instrument: Instrument) => void }) {
-  const { studio, beat, part, tip, sound, dispatch, preview, onOpenSound } = props;
+  const { studio, beat, part, tip, sound, dispatch, preview, stayOn, onOpenSound } = props;
   const [isChromatic, setChromatic] = useState(false);
   const [cursor, setCursor] = useState({ step: 0, row: 0 });
   /** The half of the bar that a phone shows. */
@@ -54,7 +54,7 @@ export function NoteGrid(props: StudioControls & { onOpenSound: (instrument: Ins
   }, [isChromatic]);
 
   const change = (edit: (now: Beat) => ReturnType<typeof addNote>, group?: string) =>
-    dispatch({ type: "change", edit, stayOn: part, ...(group === undefined ? {} : { group }) });
+    dispatch({ type: "change", edit, stayOn, ...(group === undefined ? {} : { group }) });
 
   function add(step: number, pitch: number, group?: string): boolean {
     const edit = (now: Beat) => addNote(now, part, lane, { step, pitch, length: NEW_LENGTH });

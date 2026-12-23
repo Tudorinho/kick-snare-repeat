@@ -61,8 +61,11 @@ export function useStudio(player: Player, first: () => Studio) {
     [player],
   );
 
+  /** The part to stay on after a change. While nothing plays the parts do not move, so nothing has to stay. */
+  const stayOn = isOn ? part : undefined;
+
   return useMemo(
-    () => ({ studio, dispatch, sound, isOn, beat, part, tip, toggle, preview }),
-    [studio, sound, isOn, beat, part, tip, toggle, preview],
+    () => ({ studio, dispatch, sound, isOn, beat, part, stayOn, tip, toggle, preview }),
+    [studio, sound, isOn, beat, part, stayOn, tip, toggle, preview],
   );
 }

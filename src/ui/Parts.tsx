@@ -5,7 +5,7 @@ import { MAX_ORDER, PARTS, type PartId } from "../beat/types";
 
 const after = (part: PartId): PartId => PARTS[(PARTS.indexOf(part) + 1) % PARTS.length]!;
 
-export function Parts({ studio, beat, part, sound, dispatch }: StudioControls) {
+export function Parts({ studio, beat, part, sound, stayOn, dispatch }: StudioControls) {
   const [copied, setCopied] = useState<PartId | null>(null);
   const inOrder = studio.mode === "order" && studio.example === null;
   const { order } = beat;
@@ -44,6 +44,8 @@ export function Parts({ studio, beat, part, sound, dispatch }: StudioControls) {
             aria-label={`Copy part ${part}`}
             onClick={() => {
               setCopied(part);
+              // Paste goes to the part in view, so the parts must stop moving.
+              if (stayOn) dispatch({ type: "part", part });
               dispatch({ type: "say", text: `Part ${part} copied. Choose another part to paste it into.` });
             }}
           >
@@ -54,7 +56,7 @@ export function Parts({ studio, beat, part, sound, dispatch }: StudioControls) {
           type="button"
           className="cap"
           aria-label={`Clear part ${part}`}
-          onClick={() => dispatch({ type: "change", edit: (now) => clearPart(now, part), stayOn: part })}
+          onClick={() => dispatch({ type: "change", edit: (now) => clearPart(now, part), stayOn })}
         >
           Clear
         </button>
