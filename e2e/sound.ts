@@ -18,7 +18,8 @@ export async function listen(page: Page) {
 /** The loudest sample of roughly the last 0.7 seconds. */
 export function loudness(page: Page): Promise<number> {
   return page.evaluate(() => {
-    const { heard } = window as unknown as { heard: AnalyserNode };
+    const { heard } = window as unknown as { heard?: AnalyserNode };
+    if (!heard) return 0;
     const samples = new Float32Array(heard.fftSize);
     heard.getFloatTimeDomainData(samples);
     return samples.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);

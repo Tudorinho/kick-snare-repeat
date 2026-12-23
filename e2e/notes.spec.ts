@@ -12,6 +12,7 @@ async function choose(page: Page, menu: string, option: string) {
 
 /** The middle of a cell. Row 0 is the lowest note. */
 async function cell(page: Page, step: number, row: number, rows = 15) {
+  await grid(page).scrollIntoViewIfNeeded();
   const box = (await grid(page).boundingBox())!;
   return { x: box.x + ((step + 0.4) / 16) * box.width, y: box.y + box.height - ((row + 0.5) / rows) * box.height };
 }
