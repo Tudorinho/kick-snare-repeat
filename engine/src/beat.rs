@@ -236,9 +236,7 @@ pub fn read(bytes: &[u8]) -> Result<Beat, ReadError> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
+pub mod examples {
     const FIXTURES: &str = include_str!("../../fixtures/beats.json");
 
     /// The bytes of a beat in fixtures/beats.json, the file the page's tests also use.
@@ -253,6 +251,12 @@ mod tests {
             .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
             .collect()
     }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::examples::fixture;
+    use super::*;
 
     fn with_byte(mut bytes: Vec<u8>, index: usize, value: u8) -> Vec<u8> {
         bytes[index] = value;
