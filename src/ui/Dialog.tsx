@@ -12,7 +12,11 @@ interface Props {
 export function Dialog({ title, className = "", onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
-  useEffect(() => dialog.current?.showModal(), []);
+  useEffect(() => {
+    dialog.current?.showModal();
+    // The browser picks the first button, which is Close, unless something asks for the focus.
+    dialog.current?.querySelector<HTMLElement>("[data-first]")?.focus();
+  }, []);
 
   return (
     <dialog

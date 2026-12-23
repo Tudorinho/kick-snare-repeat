@@ -589,6 +589,13 @@
   .about h4 {
     font-weight: 700;
   }
+  .address {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--cap);
+    color: var(--cap-text);
+  }
   .cap-radio:has(:checked) {
     translate: 0 3px;
     background: #2ec4b6;

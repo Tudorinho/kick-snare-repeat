@@ -4,6 +4,7 @@ import { setSwing, setTempo } from "../beat/edit";
 import { BPM, SWING } from "../beat/types";
 import { Fader } from "./Fader";
 import { Icon } from "./icons";
+import { Share } from "./Share";
 
 const BRUSHES: Brush[] = [1, 2, 3, 4];
 
@@ -16,7 +17,8 @@ export function PlayButton({ isOn, toggle }: StudioControls) {
   );
 }
 
-export function Controls({ studio, beat, dispatch, onOpenAbout }: StudioControls & { onOpenAbout: () => void }) {
+export function Controls({ onOpenAbout, ...controls }: StudioControls & { onOpenAbout: () => void }) {
+  const { studio, beat, dispatch } = controls;
   return (
     <section className="controls" aria-label="Controls">
       <Fader
@@ -59,6 +61,7 @@ export function Controls({ studio, beat, dispatch, onOpenAbout }: StudioControls
         <button type="button" className="cap" onClick={() => dispatch({ type: "redo" })}>
           Redo
         </button>
+        <Share {...controls} />
         <button type="button" className="cap" onClick={onOpenAbout}>
           About
         </button>
