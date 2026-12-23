@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 
 async function choose(page: Page, genre: string) {
   await page.getByRole("combobox", { name: "Start from" }).click();
-  await page.getByRole("option", { name: new RegExp(`^${genre}`) }).click();
+  await page.getByRole("option", { name: new RegExp(`^${genre}( |$)`) }).click();
 }
 
 test("a visitor hears a beat after two clicks", async ({ page }) => {
