@@ -1,0 +1,26 @@
+import type { Page } from "@playwright/test";
+
+/** Listens to everything the page sends to the speakers. Call before opening the page. */
+export async function listen(page: Page) {
+  await page.addInitScript(() => {
+    const connect = AudioNode.prototype.connect as (this: AudioNode, ...to: unknown[]) => AudioNode;
+    AudioNode.prototype.connect = function (this: AudioNode, ...to: unknown[]) {
+      if (to[0] instanceof AudioDestinationNode) {
+        const analyser = new AnalyserNode(this.context, { fftSize: 32768 });
+        connect.call(this, analyser);
+        (window as unknown as { heard: AnalyserNode }).heard = analyser;
+      }
+      return connect.apply(this, to);
+    } as typeof AudioNode.prototype.connect;
+  });
+}
+
+/** The loudest sample of roughly the last 0.7 seconds. */
+export function loudness(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const { heard } = window as unknown as { heard: AnalyserNode };
+    const samples = new Float32Array(heard.fftSize);
+    heard.getFloatTimeDomainData(samples);
+    return samples.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
+  });
+}
