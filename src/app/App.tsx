@@ -4,14 +4,46 @@ import { createPlayer } from "../audio/player";
 import { start } from "../beat/history";
 import { genreOf } from "../genres";
 import { Machine } from "../ui/Machine";
+import { clearAddress, readAddress, REFUSED } from "./address";
+import { loadHistory, saveHistory } from "./storage";
+import { open, reduce, type Studio } from "./studio";
 import { useStudio } from "./useStudio";
 
 const player = createPlayer(createBrowserSystem());
 void player.prepare();
 
+/** The beat of the last visit, or Trap on a first one, or the beat in the link. */
+function openPage(): Studio {
+  const saved = loadHistory();
+  const shared = readAddress();
+  const own = open(saved ?? start(genreOf("trap").beat));
+  if (!shared) return own;
+  if (!shared.ok) return reduce(own, { type: "say", text: REFUSED[shared.reason] });
+  // Somebody new has no beat of their own to go back to.
+  return saved ? reduce(own, { type: "shared", beat: shared.beat }) : open(start(shared.beat));
+}
+
 export function App() {
-  const controls = useStudio(player, () => start(genreOf("trap").beat));
-  const { toggle } = controls;
+  const controls = useStudio(player, openPage);
+  const { studio, dispatch, toggle } = controls;
+
+  useEffect(() => {
+    if (studio.own) return;
+    saveHistory(studio.history);
+    // A link from a newer version is kept, because a reload may bring the version that can read it.
+    const address = readAddress();
+    if (address?.ok || address?.reason === "damaged") clearAddress();
+  }, [studio.own, studio.history]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const shared = readAddress();
+      if (shared?.ok) dispatch({ type: "shared", beat: shared.beat });
+      else if (shared) dispatch({ type: "say", text: REFUSED[shared.reason] });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [dispatch]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

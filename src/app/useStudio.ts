@@ -3,14 +3,13 @@ import type { Player, PlayerState } from "../audio/player";
 import { encode } from "../beat/bytes";
 import type { Instrument } from "../beat/types";
 import { genreOf } from "../genres";
-import { open, reduce, shown, type Studio } from "./studio";
-import type { History } from "../beat/history";
+import { reduce, shown, type Studio } from "./studio";
 
 export type StudioControls = ReturnType<typeof useStudio>;
 
 /** Connects the state of the machine to the sound. */
-export function useStudio(player: Player, first: () => History) {
-  const [studio, dispatch] = useReducer(reduce, undefined, (): Studio => open(first()));
+export function useStudio(player: Player, first: () => Studio) {
+  const [studio, dispatch] = useReducer(reduce, undefined, first);
   const [sound, setSound] = useState<PlayerState>({ status: "loading", position: null });
   const isOn = sound.status === "starting" || sound.status === "playing";
   const { beat, part: chosen } = shown(studio);
