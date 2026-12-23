@@ -115,7 +115,7 @@
     background: var(--lcd);
     color: var(--pixel);
     font:
-      400 17px/1.25 "Pixelify Sans Variable",
+      400 20px/1.1 "Jersey 15",
       monospace;
     box-shadow:
       inset 0 5px 10px #3c4a2299,
@@ -123,7 +123,7 @@
   }
   .lcd h2,
   .lcd h3 {
-    font-weight: 600;
+    font-size: 23px;
   }
   .lcd-genre {
     grid-area: genre;
@@ -146,7 +146,6 @@
     justify-content: space-between;
     gap: 6px 16px;
     margin-bottom: 8px;
-    font-size: 18px;
   }
   .lcd-guide ol {
     display: grid;
@@ -204,13 +203,9 @@
       0 34%
     );
   }
-  .menu-label {
-    font-size: 15px;
-  }
   .menu-genre .menu-button {
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1;
+    font-size: 42px;
+    line-height: 0.9;
   }
   .menu-list {
     position: absolute;
@@ -224,7 +219,7 @@
     background: var(--lcd);
     color: var(--pixel);
     font:
-      400 18px/1.2 "Pixelify Sans Variable",
+      400 22px/1.1 "Jersey 15",
       monospace;
     box-shadow: 0 10px 24px #0006;
   }
