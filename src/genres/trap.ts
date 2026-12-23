@@ -1,0 +1,64 @@
+import type { Beat } from "../beat/types";
+import { sound, writePart, type Sheet } from "./write";
+
+const main: Sheet = {
+  kick: "1000 0010 0010 0000",
+  snare: "0000 0000 1000 0000",
+  hat: "1010 1030 1010 2040",
+  perc: "0000 0000 0000 0010",
+  bass: [
+    [0, 0, 5],
+    [6, 0, 3],
+    [10, 2, 6],
+  ],
+  keys: [
+    [0, 4, 3],
+    [3, 7, 3],
+    [6, 6, 2],
+    [8, 4, 4],
+    [12, 2, 4],
+  ],
+};
+
+export const trap: Beat = {
+  genre: "trap",
+  bpm: 140,
+  swing: 0,
+  root: 5,
+  mode: "minor",
+  order: ["A", "A", "B", "A", "C", "A", "B", "D"],
+  parts: {
+    A: writePart(main, "minor"),
+    B: writePart(
+      {
+        ...main,
+        kick: "1000 0010 0001 0010",
+        hat: "1110 1010 1030 1140",
+        bass: [
+          [0, 5, 5],
+          [6, 5, 4],
+          [11, 4, 3],
+          [14, 2, 2],
+        ],
+        keys: [
+          [0, 5, 3],
+          [3, 9, 3],
+          [6, 7, 2],
+          [8, 6, 4],
+          [12, 4, 4],
+        ],
+      },
+      "minor",
+    ),
+    C: writePart({ hat: "1000 1000 1000 1000", keys: main.keys! }, "minor"),
+    D: writePart({ ...main, kick: "1000 0000 0000 0000", snare: "0000 0000 1000 1234", bass: [[0, 0, 12]] }, "minor"),
+  },
+  sounds: {
+    kick: sound(1),
+    snare: sound(1, { volume: 13 }),
+    hat: sound(0, { volume: 10, length: 5 }),
+    perc: sound(2, { volume: 10 }),
+    bass: sound(0, { volume: 13, length: 10, colour: 8 }),
+    keys: sound(2, { volume: 11, length: 6 }),
+  },
+};
