@@ -2,6 +2,7 @@ import type { StudioControls } from "../app/useStudio";
 import type { GenreId } from "../beat/types";
 import { genreOf, genres } from "../genres";
 import { Menu } from "./Menu";
+import { Toast } from "./Toast";
 
 const options = genres.map(({ id, name, beat }) => ({
   id,
@@ -9,7 +10,8 @@ const options = genres.map(({ id, name, beat }) => ({
   ...(id === "blank" ? {} : { hint: `${beat.bpm} BPM` }),
 }));
 
-export function GenreScreen({ studio, dispatch }: StudioControls) {
+export function GenreScreen(controls: StudioControls) {
+  const { studio, sound, dispatch, toggle } = controls;
   return (
     <section className="lcd lcd-genre" aria-label="Genre">
       <Menu
@@ -19,14 +21,26 @@ export function GenreScreen({ studio, dispatch }: StudioControls) {
         className="menu-genre"
         onChoose={(id) => dispatch({ type: "genre", id: id as GenreId })}
       />
+      {sound.status === "unsupported" && (
+        <p role="alert">This browser cannot play the sound. Try a recent Chrome, Edge, Firefox or Safari.</p>
+      )}
+      {sound.status === "failed" && (
+        <p role="alert">
+          The sound stopped. Your beat is safe.{" "}
+          <button type="button" className="lcd-button" onClick={toggle}>
+            Start sound again
+          </button>
+        </p>
+      )}
       {studio.own && (
-        <p className="lcd-note">
+        <p>
           You opened a shared beat.{" "}
           <button type="button" className="lcd-button" onClick={() => dispatch({ type: "back-to-own" })}>
             Back to my beat
           </button>
         </p>
       )}
+      <Toast {...controls} />
     </section>
   );
 }

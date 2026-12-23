@@ -10,7 +10,6 @@ import { Pads } from "./Pads";
 import { Parts } from "./Parts";
 import { GenreScreen, GuideScreen } from "./Screen";
 import { SoundPanel } from "./SoundPanel";
-import { Toast } from "./Toast";
 
 /** The whole beat maker. In the code its pieces are in the order of a phone; wider screens move them around. */
 export function Machine(controls: StudioControls) {
@@ -37,7 +36,6 @@ export function Machine(controls: StudioControls) {
       </main>
       {openSound && <SoundPanel {...controls} instrument={openSound} onClose={() => setOpenSound(null)} />}
       {isAboutOpen && <About onClose={() => setAboutOpen(false)} />}
-      <Toast {...controls} />
     </div>
   );
 }

@@ -76,6 +76,20 @@
     justify-content: space-between;
     gap: 16px;
   }
+  /* Play stays in reach while the page scrolls. */
+  .machine > .head {
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    padding: 6px 0 10px;
+    border-radius: 16px;
+    background: var(--board);
+    box-shadow: 0 0 0 6px var(--board);
+  }
+  .play:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
   .head h1 {
     font-size: clamp(22px, 2.1vw, 30px);
     font-weight: 700;
@@ -689,6 +703,36 @@
         "pads pads" auto
         "notes notes" auto / minmax(0, 1fr) minmax(0, 392px);
       column-gap: 30px;
+    }
+    .machine > .head {
+      align-self: start;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .head .play {
+      pointer-events: auto;
+    }
+    /* There is room for messages on the screen, where they cover nothing. */
+    .toast {
+      position: static;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      translate: none;
+      box-shadow: none;
+    }
+    .toast[data-empty] {
+      display: none;
+    }
+    .toast button {
+      padding: 3px 10px;
+      border: 2px solid;
+      color: inherit;
+      font-weight: 400;
+      text-decoration: none;
     }
     /* One frame around both screens, so that they look like one. */
     .bezel {
