@@ -88,7 +88,18 @@ test("a shared beat leaves the visitor's own beat alone until it is changed", ()
   const kept = run(visiting, { type: "change", edit: (beat) => setTempo(beat, 77) });
   expect(kept.own).toBeNull();
   expect(shown(kept).beat).toEqual(setTempo(shared, 77));
-  expect(shown(run(kept, { type: "undo" })).beat.bpm).toBe(150);
+  expect(shown(run(kept, { type: "undo" })).beat).toEqual(shared);
+  expect(shown(run(kept, { type: "undo" }, { type: "undo" })).beat.bpm).toBe(150);
+});
+
+test("a change that changes nothing does not adopt a shared beat", () => {
+  const visiting = run(fresh(), { type: "shared", beat: shared });
+  expect(run(visiting, { type: "change", edit: (beat) => ({ ...beat }) }).own).not.toBeNull();
+});
+
+test("the offer to undo a genre is gone after the next change", () => {
+  const studio = run(fresh(), { type: "genre", id: "blank" }, faster);
+  expect(studio.message).toBeNull();
 });
 
 test("a second link does not lose the visitor's own beat", () => {

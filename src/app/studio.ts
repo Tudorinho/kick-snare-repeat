@@ -62,10 +62,13 @@ const say = (studio: Studio, text: string, offerUndo = false): Studio => ({
 });
 
 function keep(studio: Studio, beat: Beat, group?: string): Studio {
-  const { own } = studio;
-  if (!own) return { ...studio, history: commit(studio.history, beat, group) };
-  // The first change to a shared beat makes it the visitor's. Their old beat is one undo away.
-  return { ...studio, own: null, history: { ...commit(own, beat), group } };
+  const { own, history } = studio;
+  if (toLink(beat) === toLink(history.present)) return studio;
+  // An offer to undo is about the change before this one.
+  const message = studio.message?.undo ? null : studio.message;
+  // The first change to a shared beat makes it the visitor's. The shared beat is one undo away, and their own is two.
+  const past = own ? commit(own, history.present) : history;
+  return { ...studio, own: null, message, history: commit(past, beat, group) };
 }
 
 export function reduce(studio: Studio, action: Action): Studio {
