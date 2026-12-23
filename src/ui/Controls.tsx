@@ -8,9 +8,9 @@ import { Share } from "./Share";
 
 const BRUSHES: Brush[] = [1, 2, 3, 4];
 
-export function PlayButton({ isOn, toggle }: StudioControls) {
+export function PlayButton({ isOn, sound, toggle }: StudioControls) {
   return (
-    <button type="button" className="play" onClick={toggle}>
+    <button type="button" className="play" disabled={sound.status === "unsupported"} onClick={toggle}>
       <Icon name={isOn ? "stop" : "play"} />
       {isOn ? "Stop" : "Play"}
     </button>
